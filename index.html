@@ -156,6 +156,44 @@ input[type=range]{accent-color:var(--lime);height:28px}
  .blob{opacity:.35}
  .ticker div{font-size:13px}
 }
+/* ===== Modernised layout (reference style) — presentation only, content unchanged ===== */
+h1,h2{text-transform:uppercase;letter-spacing:-.03em;font-weight:950}
+.btn{border:none;box-shadow:0 8px 20px rgba(60,40,0,.14);border-radius:999px}
+.btn.black{background:#111;color:#fff6e6}
+.btn:hover{transform:translateY(-2px)}
+.sale{background:var(--lime);color:#111;border-bottom:none}
+.sale b{color:#111}.sale span{color:#111}
+nav{border-bottom:none;box-shadow:0 6px 24px rgba(60,40,0,.08);background:rgba(255,250,238,.94)}
+.links button.active{background:#111;color:#fff6e6;border-color:#111}
+.iconbtn{border:1px solid rgba(17,17,17,.08);box-shadow:none;background:#fff}
+#cartBtn{background:#111;color:#fff6e6;border-color:#111}
+.card{border:1px solid rgba(17,17,17,.06);border-radius:24px;box-shadow:0 10px 30px rgba(60,40,0,.08)}
+.card:hover{box-shadow:0 18px 42px rgba(60,40,0,.13)}
+.card .photo{border-bottom:none}
+.add{background:#111;color:#fff6e6;border:none;box-shadow:none}
+.add:hover{background:#000}
+.trust div,.stat,.bundle,.review,.visit .cardx{border:1px solid rgba(17,17,17,.05);border-radius:20px;box-shadow:0 10px 30px rgba(60,40,0,.07)}
+.shopbanner{background:#141414;color:#f5f5f5;border:none;border-radius:28px;box-shadow:0 18px 44px rgba(0,0,0,.18)}
+.controls input,.controls select{border:1px solid #e7dbc4}
+.tab{border:1px solid rgba(17,17,17,.1)}
+.tab.on{border-color:#111;box-shadow:0 6px 16px rgba(60,40,0,.14)}
+.tile{border:none;border-radius:26px;box-shadow:none;min-height:178px;position:relative;padding:24px}
+.tile-name{font-size:26px;text-transform:uppercase;letter-spacing:-.02em}
+.tile-count{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:5px;text-transform:none}
+.tile-em{position:absolute;right:16px;bottom:10px;font-size:62px;line-height:1}
+.newstrip,.sporthero,.quizbox{border:none;border-radius:28px;box-shadow:0 18px 44px rgba(60,40,0,.12)}
+.exploded{background:#101418;color:#f5f5f5;border:none;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.28);background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px)}
+.ex-name{fill:#fff}
+.ex-sub{fill:#bdbdbd}
+.ex-layer line{stroke:#b8e62e}
+.swatches button{border-color:#fff}
+footer{background:#0d0d0d;color:#d8d8d8;border-top:none}
+footer b{color:var(--lime);text-transform:uppercase;letter-spacing:.1em}
+footer .logo{color:#fff}
+.waFloat{border:none;box-shadow:0 12px 28px rgba(0,60,20,.25)}
+.modalbox{border:none;border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.drawer{border-left:none}
+.field input,.field select,.field textarea{border:1px solid #e7dbc4}
 </style></head>
 <body>
 <div class="sale">🔥 <b>FOOTBALL & SPORTS SHOP</b> · Boots from <b>KSh 2,500</b> · Sizes <span>40–45</span> · Kids & Adults · <b>WhatsApp +254 799 260 122</b></div>
@@ -214,8 +252,8 @@ input[type=range]{accent-color:var(--lime);height:28px}
    <svg id="exSvg" viewBox="0 0 980 660" role="img" aria-label="Exploded view of a shoe showing laces, upper, insole, midsole and outsole layers">
     <g transform="translate(-40,60)">
      <g class="ex-layer">
-      <path d="M185,255 L205,215 L255,198 L320,178 L355,172 C370,178 378,190 385,205 C400,235 415,252 432,262 L300,262 Z" fill="#262626"/>
-      <path d="M300,205 L355,195 M295,225 L360,215 M290,245 L365,235" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M185,255 L205,215 L255,198 L320,178 L355,172 C370,178 378,190 385,205 C400,235 415,252 432,262 L300,262 Z" fill="#f2f2f2"/>
+      <path d="M300,205 L355,195 M295,225 L360,215 M290,245 L365,235" stroke="#262626" stroke-width="7" stroke-linecap="round" fill="none"/>
       <line x1="445" y1="215" x2="695" y2="215" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"/>
       <text class="ex-name" x="705" y="213">Laces &amp; tongue</text><text class="ex-sub" x="705" y="235">Lock-down fit, easy on/off</text>
      </g>
@@ -238,8 +276,8 @@ input[type=range]{accent-color:var(--lime);height:28px}
       <text class="ex-name" x="705" y="382">Midsole</text><text class="ex-sub" x="705" y="404">Bouncy foam absorbs impact</text>
      </g>
      <g class="ex-layer">
-      <path d="M128,404 L628,404 L622,424 L122,424 Z" fill="#1c1c1c"/>
-      <g fill="#1c1c1c"><polygon points="170,424 186,424 178,442"/><polygon points="250,424 266,424 258,442"/><polygon points="330,424 346,424 338,442"/><polygon points="410,424 426,424 418,442"/><polygon points="490,424 506,424 498,442"/><polygon points="570,424 586,424 578,442"/></g>
+      <path d="M128,404 L628,404 L622,424 L122,424 Z" fill="#3d3d3d"/>
+      <g fill="#3d3d3d"><polygon points="170,424 186,424 178,442"/><polygon points="250,424 266,424 258,442"/><polygon points="330,424 346,424 338,442"/><polygon points="410,424 426,424 418,442"/><polygon points="490,424 506,424 498,442"/><polygon points="570,424 586,424 578,442"/></g>
       <line x1="638" y1="420" x2="695" y2="420" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"/>
       <text class="ex-name" x="705" y="418">Outsole</text><text class="ex-sub" x="705" y="440">Hard-ground grip &amp; studs</text>
      </g>
@@ -333,7 +371,7 @@ input[type=range]{accent-color:var(--lime);height:28px}
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
   <div><div class="logo"><i>👟</i> Shoe Sphere</div><p>Football shoes & accessories, netball, volleyball, basketball, racket sports, rugby, skates, tracksuits & swimming — for kids and adults.</p></div>
   <div><b>Shop</b><p id="footCats"></p></div>
-  <div><b>Get 10% off your first pair</b><div id="newsForm" style="display:flex;gap:8px;margin-top:10px"><input id="newsEmail" type="email" placeholder="Your email" style="flex:1;padding:12px;border-radius:999px;border:2px solid #111;background:#fff"><button class="btn" id="newsJoinBtn" type="button" style="box-shadow:none">Join</button></div><p id="newsMsg"></p></div>
+  <div><b>Get 10% off your first pair</b><div id="newsForm" style="display:flex;gap:8px;margin-top:10px"><input id="newsEmail" type="email" placeholder="Your email" style="flex:1;padding:12px 16px;border-radius:999px;border:1px solid #2a2a2a;background:#1e1e1e;color:#fff"><button class="btn" id="newsJoinBtn" type="button" style="box-shadow:none">Join</button></div><p id="newsMsg"></p></div>
  </div><hr style="border-color:#d9c49a;margin:26px 0"><small>© 2026 Shoe Sphere Limited · Demo prices are placeholders except the new football boots (KSh 2,500)..</small>
 </div></footer>
 
@@ -517,7 +555,7 @@ let filterCat="All", filterAud="All";
 // ---------- navigation ----------
 const PAGES=[["home","Home"],["shop","Shop"],["football","Football ⚽"],["netball","Netball"],["volleybasket","Volley & Basket"],["racket","Racket Sports"],["more","Rugby · Skate · Swim"],["lookbook","Lookbook"],["fit","Find your fit"],["story","Our story"],["visit","Visit us"]];
 $("#navLinks").innerHTML=PAGES.map(([id,l])=>`<button data-page="${id}" class="${id==="home"?"active":""}">${l}</button>`).join("");
-function go(id){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));$$("#navLinks button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const pg=document.querySelector("#page-"+id);document.body.style.background=(pg&&pg.dataset.bg)||"#fff6e6";window.scrollTo({top:0,behavior:"smooth"})}
+function go(id){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));$$("#navLinks button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const pg=document.querySelector("#page-"+id);const bg=(pg&&pg.dataset.bg)||"#fff6e6";document.body.style.backgroundColor="#fff6e6";document.body.style.backgroundImage=`linear-gradient(125deg, ${bg} 0%, rgba(255,246,230,.94) 45%, rgba(255,255,255,0) 100%)`;window.scrollTo({top:0,behavior:"smooth"})}
 $("#navLinks").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
 
 // ---------- background toggle ----------
@@ -549,7 +587,9 @@ $("#slider").addEventListener("focusin",()=>clearInterval(timer));
 
 // tiles
 const TILES=[["Football","#ff4fa3","⚽","football"],["Netball","#ff8fc0","🏐","netball"],["Volleyball","#ffb26b","🏐","volleybasket"],["Basketball","#ff8a1e","🏀","volleybasket"],["Badminton","#9cc2ff","🏸","racket"],["Table Tennis","#b8e62e","🏓","racket"],["Rugby","#c9a0ff","🏉","more"],["Skate","#ffd6ea","🛼","more"],["Swimming","#7fe3ff","🏊","more"],["Shop All","#fff","🛒","shop"]];
-$("#tiles").innerHTML=TILES.map(([c,col,em,pg])=>`<button class="tile" style="background:${col}" data-goto="${pg}">${em} ${c}</button>`).join("");
+const TILECATS={football:["Football","Referee","Goalkeeper"],netball:["Netball"],volleybasket:["Volleyball","Basketball"],racket:["Badminton","Table Tennis"],more:["Rugby","Skate","Swimming","Fan Gear","Apparel"],shop:[]};
+const tileCount=pg=>pg==="shop"?products.length:products.filter(p=>TILECATS[pg].includes(p.cat)).length;
+$("#tiles").innerHTML=TILES.map(([c,col,em,pg])=>`<button class="tile" style="background:${col}" data-goto="${pg}"><span class="tile-name">${c}</span><span class="tile-count">${tileCount(pg)} items</span><span class="tile-em">${em}</span></button>`).join("");
 $("#tiles").onclick=e=>{const b=e.target.closest("[data-goto]");if(b)go(b.dataset.goto)};
 
 // ---------- product cards ----------
