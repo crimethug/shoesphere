@@ -194,6 +194,12 @@ footer .logo{color:#fff}
 .modalbox{border:none;border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
 .drawer{border-left:none}
 .field input,.field select,.field textarea{border:1px solid #e7dbc4}
+.sportsec{margin-top:38px}
+.sportsec>h3{font-size:clamp(24px,4vw,36px);margin:0 0 16px;text-transform:uppercase;letter-spacing:-.02em}
+.sportsec>h3 span{font-size:14px;color:#8a8a8a;text-transform:none;letter-spacing:0;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.chips a{background:#111;color:#fff6e6;text-decoration:none;font-weight:900;padding:9px 16px;border-radius:999px;font-size:14px}
+.chips a:hover{background:#000}
 </style></head>
 <body>
 <div class="sale">🔥 <b>FOOTBALL & SPORTS SHOP</b> · Boots from <b>KSh 2,500</b> · Sizes <span>40–45</span> · Kids & Adults · <b>WhatsApp +254 799 260 122</b></div>
@@ -748,7 +754,27 @@ $("#lbClose").onclick=()=>$("#lightbox").classList.remove("on");
 $("#lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")$("#lightbox").classList.remove("on")});
 function toast(msg){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2600)}
 const SPORT_PAGES={football:["Football","Referee","Goalkeeper"],netball:["Netball"],volleybasket:["Volleyball","Basketball"],"racket":["Badminton","Table Tennis"],"more":["Rugby","Skate","Swimming","Fan Gear","Apparel"]};
-function renderSportPages(){Object.entries(SPORT_PAGES).forEach(([id,cats])=>{const el=document.getElementById("sport-"+id);if(!el)return;const list=products.filter(p=>cats.includes(p.cat));el.innerHTML=list.map(cardHTML).join("")||'<p style="font-weight:900">New stock arriving — WhatsApp us your order!</p>';bindCards(el)})}
+const FOOTBALL_GROUPS=[
+ ["boots","👟 Football Boots & Trainers",["boot1","boot2","boot3","boot4","boot5","boot6","b7","b8","b10","b11","b12","b13","b14","b15","s1","t1","t2","t3"]],
+ ["kids-boots","🧒 Kids' Football Boots",["kb1","kb2","kb3","kb4","kb5","kb6","kb7","kb8","p17"]],
+ ["jerseys","👕 Jerseys",["j1","j2","j3","j4","j5","j6","j7","j8","j9","j10","j11","j12","s3","s4"]],
+ ["match","⚽ Match Gear",["s5","s6","s2","sg1","sg2","sg3","sg4","sg5","sg6"]],
+ ["training","🚧 Training Gear",["s13","cone1","cone_med","cone_large","cone2"]],
+ ["referee","🟨 Referee Gear",["s9","s10","s8","ca1"]],
+ ["goalkeeper","🧤 Goalkeeper",["s12","gk2","gk3","gk4"]]
+];
+function renderSportPages(){Object.entries(SPORT_PAGES).forEach(([id,cats])=>{
+ const el=document.getElementById("sport-"+id);if(!el)return;
+ if(id==="football"){
+  const byId=x=>products.find(p=>p.id===x); const used=new Set(); let html="";
+  const chips=FOOTBALL_GROUPS.map(([k,label,ids])=>{const n=ids.map(byId).filter(Boolean).length;return n?`<a href="#fb-${k}">${label.replace(/^[^ ]+ /,"")} (${n})</a>`:""}).join("");
+  html+=`<div class="chips">${chips}</div>`;
+  FOOTBALL_GROUPS.forEach(([k,label,ids])=>{const items=ids.map(byId).filter(Boolean);items.forEach(p=>used.add(p.id));if(items.length)html+=`<div class="sportsec" id="fb-${k}"><h3>${label} <span>${items.length} items</span></h3><div class="grid">${items.map(cardHTML).join("")}</div></div>`});
+  const rest=products.filter(p=>cats.includes(p.cat)&&!used.has(p.id));
+  if(rest.length)html+=`<div class="sportsec" id="fb-more"><h3>More Football Gear <span>${rest.length} items</span></h3><div class="grid">${rest.map(cardHTML).join("")}</div></div>`;
+  el.innerHTML=html;bindCards(el);return;
+ }
+ const list=products.filter(p=>cats.includes(p.cat));el.innerHTML=list.map(cardHTML).join("")||'<p style="font-weight:900">New stock arriving — WhatsApp us your order!</p>';bindCards(el)})}
 function renderAll(){renderShop();renderNew();renderQuiz();renderSportPages()}
 function applyPhotoFilter(){products.forEach(p=>{const ph=PHOTO_BY_ID[p.id];if(ph&&(!p.img||(/^assets\//.test(p.img)&&!p.img.startsWith("assets/batch2/"))))p.img=ph});products=products.filter(p=>!!p.img)}
 applyPhotoFilter();
